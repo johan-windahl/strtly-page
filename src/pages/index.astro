@@ -10,7 +10,7 @@ const steps = [
 const fields = [
   ['Work', 'Software that takes over a slow and repetitive job.'],
   ['Information', 'Open data that anybody can search and understand.'],
-  ['Play', 'Games that start in a second, on any screen.'],
+  ['Play', 'Games that are quick to learn and hard to put down.'],
 ];
 ---
 <Site title="Strtly: an independent venture studio" description="Strtly finds early ideas, builds them into working products and stays with the ones that last.">
@@ -45,6 +45,16 @@ const fields = [
     <ul>
       {fields.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
     </ul>
+  </section>
+
+  <section class="vox" aria-labelledby="voxhush">
+    <div class="tell">
+      <h2 id="voxhush" aria-label="Voxhush">vox<span>hush</span></h2>
+      <p class="big">Every word of the meeting, and who said it.</p>
+      <p>Voxhush records, transcribes and tells the voices apart on your own computer or phone. Nothing is uploaded. For macOS, Windows, iOS and Android.</p>
+      <a class="button light" href="https://voxhush.com/">Visit Voxhush</a>
+    </div>
+    <img src="/img/voxhush.webp" width="1800" height="1154" loading="lazy" alt="A meeting in Voxhush: the transcript with a name and a colour for each speaker, and a timeline of who spoke when." />
   </section>
 
   <section class="tool" aria-labelledby="open">
@@ -97,6 +107,15 @@ const fields = [
   .fields h3 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); color: var(--crimson); }
   .fields li p { max-width: 24em; }
 
+  /* A product with a home of its own keeps its own colours. The picture runs out over the edge. */
+  .vox { background: #17222d; color: #fff; display: grid; grid-template-columns: minmax(20rem, 1fr) 1.55fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; padding: clamp(4rem, 8vw, 8rem) 0 clamp(4rem, 8vw, 8rem) var(--side); overflow: hidden; }
+  .vox h2 { font-size: clamp(2.6rem, 5.4vw, 5.25rem); font-weight: 720; letter-spacing: -0.05em; }
+  .vox h2 span { font-weight: 300; color: #9fb0c6; }
+  .vox p { color: #c9d3df; margin: 1.1rem 0 1.9rem; max-width: 27em; }
+  .vox .big { color: #fff; font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; margin: 1.3rem 0 0; max-width: 15em; }
+  .vox img { width: 112%; max-width: none; height: auto; border-radius: 0.7rem; }
+  .vox :focus-visible { outline-color: #fff; }
+
   .tool { padding: clamp(4.5rem, 10vw, 9rem) var(--side); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
   .tool p { max-width: 33em; margin-top: 1.4rem; }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
@@ -117,6 +136,8 @@ const fields = [
   .end :focus-visible, .belief :focus-visible { outline-color: #fff; }
 
   @media (max-width: 900px) {
+    .vox { grid-template-columns: 1fr; }
+    .tell { padding-right: var(--side); }
     .fields, .tool { grid-template-columns: 1fr; }
   }
   @media (max-width: 700px) {
@@ -130,6 +151,7 @@ const fields = [
     .steps dl div:nth-child(1) { margin-right: 24%; }
     .steps dl div:nth-child(2) { margin-right: 12%; }
     .fields li { grid-template-columns: 1fr; }
+    .vox img { width: 200%; }
   }
   @media (prefers-reduced-motion: reduce) { .hero img { animation: none; } }
 </style>
