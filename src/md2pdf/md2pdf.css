@@ -1,0 +1,60 @@
+.md2pdf { margin: 0 var(--side); height: calc(100svh - 8rem); min-height: 32rem; display: flex; flex-direction: column; }
+.md2pdf .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; padding: 0.7rem 1.1rem; background: var(--oxblood); color: var(--blush); font-size: 0.9375rem; }
+.md2pdf .bar label { display: flex; align-items: center; gap: 0.5rem; }
+.md2pdf .bar input { accent-color: var(--crimson); width: 1rem; height: 1rem; }
+.md2pdf select, .md2pdf button { font: inherit; border-radius: 0.3rem; padding: 0.45rem 0.8rem; }
+.md2pdf select { background: var(--ink); color: var(--paper); border: 1px solid #8a4a5a; }
+.md2pdf button { background: var(--crimson); color: #fff; border: 0; font-weight: 560; cursor: pointer; }
+.md2pdf button:hover { background: #d3244c; }
+.md2pdf .bar :focus-visible { outline-color: #fff; outline-offset: 2px; }
+.md2pdf .panes { flex: 1; min-height: 0; display: flex; }
+#editor { flex: 1 1 50%; min-width: 0; resize: none; border: 0; outline-offset: -3px; padding: 1.25rem; background: var(--ink); color: #f3e6ea; font: 14px/1.6 ui-monospace, Consolas, Monaco, 'Courier New', monospace; tab-size: 2; }
+#preview { flex: 1 1 50%; min-width: 0; overflow: hidden auto; padding: 0 20px 20px; background: #e2dce0; }
+#render-target { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+
+.paper { position: relative; background: #fff; box-shadow: 0 2px 10px #2a081433; padding: 20mm; transform-origin: 0 0; }
+.paper-count { position: absolute; right: 20px; bottom: 10px; font: 11px system-ui, sans-serif; color: #8a7a80; }
+
+/* The document. The same rules measure it and show it, and nothing of the site reaches it. */
+.md { font: 14px/1.7 system-ui, -apple-system, sans-serif; color: #000; -webkit-font-smoothing: auto; }
+.md :where(*) { margin: 0; padding: 0; }
+.md :where(h1, h2, h3, h4, h5, h6) { font-weight: 700; font-stretch: normal; letter-spacing: normal; line-height: 1.7; text-wrap: wrap; }
+.md :where(p) { text-wrap: wrap; }
+.md h1 { font-size: 24px; margin: 1.2em 0 0.6em; }
+.md h2 { font-size: 20px; margin: 1.1em 0 0.5em; }
+.md h3 { font-size: 17px; margin: 1em 0 0.4em; }
+.md :is(h1, h2, h3):first-child { margin-top: 0; }
+.md p { margin: 0.6em 0; }
+.md :is(ul, ol) { margin: 0.6em 0 0.6em 1.5em; }
+.md pre { background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto; margin: 0.8em 0; font-size: 13px; }
+.md code { font-family: Consolas, Monaco, 'Courier New', monospace; font-size: 13px; }
+.md :is(p, li, td) code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+.md blockquote { border-left: 4px solid #ccc; padding-left: 12px; margin: 0.8em 0; color: #555; }
+.md table { border-collapse: collapse; margin: 0.8em 0; }
+.md :is(th, td) { border: 1px solid #ccc; padding: 6px 12px; }
+.md th { background: #f0f0f0; }
+.md img { display: inline; max-width: 100%; }
+.md hr { border: 0; border-top: 1px solid #ccc; margin: 1.5em 0; }
+.md .mermaid { overflow: hidden; text-align: center; }
+.md .mermaid svg { display: inline-block; max-width: 100%; height: auto; }
+.pagebreak { display: none; }
+
+@media (max-width: 700px) {
+  .md2pdf { height: calc(100svh - 6rem); min-height: 38rem; }
+  .md2pdf .panes { flex-direction: column; }
+}
+
+/* On paper there is only the document, whichever way the printing was started.
+   A sheet has no fixed height: if the printer has smaller paper or margins of its own,
+   the text runs on to the next sheet. A sheet that must stay whole would leave an empty one behind. */
+@media print {
+  html, body { background: none; }
+  body, main, .md2pdf, .md2pdf .panes, #preview { display: block; height: auto; min-height: 0; margin: 0; padding: 0; overflow: visible; background: none; }
+  .skip, .head, .foot, main > .page, .md2pdf .bar, #editor, #render-target, .paper-count { display: none !important; }
+  .paper { width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 20mm 20mm 0; transform: none !important; box-shadow: none; overflow: visible; break-after: page; }
+  .paper:last-child { break-after: auto; }
+  .md :is(table, blockquote, img, .mermaid, tr) { break-inside: avoid; }
+  .md :is(h1, h2, h3) { break-after: avoid; }
+  .md pre { white-space: pre-wrap; overflow: visible; }
+  .md, .md * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

@@ -10,10 +10,14 @@
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "marked": "^18.4.4",
+    "mermaid": "^13.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
     "typescript": "^6.0.3"
   }
 }

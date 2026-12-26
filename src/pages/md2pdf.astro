@@ -1,8 +1,22 @@
 ---
 import Site from '../layouts/Site.astro';
+import sample from '../md2pdf/sample.md?raw';
+import '../md2pdf/md2pdf.css';
 ---
 <Site title="Markdown to PDF with Page Breaks – Free Online Converter" description="Convert Markdown to PDF with full control over page breaks. Live preview, A4/Letter paper sizes, Mermaid diagram support, and print-ready output. No signup, no install – works in your browser.">
-  <iframe src="/tools/md2pdf/index.html" title="Markdown to PDF editor" allowfullscreen></iframe>
+  <section class="md2pdf" aria-label="Markdown to PDF editor">
+    <div class="bar">
+      <label>Paper size <select id="paper-size"><option value="a4">A4</option><option value="letter">Letter</option></select></label>
+      <label><input type="checkbox" id="fit-diagrams" checked /> Fit diagrams on page</label>
+      <button type="button" id="pagebreak-btn">Insert page break</button>
+      <button type="button" id="export-btn">Export to PDF</button>
+    </div>
+    <div class="panes">
+      <textarea id="editor" aria-label="Markdown" spellcheck="false" set:text={sample} />
+      <div id="preview"></div>
+    </div>
+  </section>
+  <div id="render-target" class="md" aria-hidden="true"></div>
   <article class="page">
     <div class="text">
       <h1>Markdown to PDF Converter with Page Break Control</h1>
@@ -34,7 +48,7 @@ import Site from '../layouts/Site.astro';
     </div>
   </article>
 </Site>
+<script>import '../md2pdf/md2pdf';</script>
 <style>
-  iframe { display: block; width: calc(100% - 2 * var(--side)); height: calc(100svh - 8rem); min-height: 30rem; margin: 0 var(--side); border: 0; background: #fff; }
   .text h1 { font-size: clamp(2rem, 4vw, 3rem); max-width: 18ch; }
 </style>
