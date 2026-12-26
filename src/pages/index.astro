@@ -1,0 +1,135 @@
+---
+import Site from '../layouts/Site.astro';
+import { CONTACT } from '../links';
+
+const steps = [
+  ['Start', 'Every idea begins as something you can use. A working first version says more than a plan does.'],
+  ['Prove', 'People use it for real work. What they come back to stays, and the rest is taken out.'],
+  ['Stay', 'What earns its place is run for years, with steady care instead of a rush to the next thing.'],
+];
+const fields = [
+  ['Work', 'Software that takes over a slow and repetitive job.'],
+  ['Information', 'Open data that anybody can search and understand.'],
+  ['Play', 'Games that start in a second, on any screen.'],
+];
+---
+<Site title="Strtly: an independent venture studio" description="Strtly finds early ideas, builds them into working products and stays with the ones that last.">
+  <link slot="head" rel="preload" as="image" href="/img/rise-wide.webp" type="image/webp" media="(min-width: 701px)" />
+  <link slot="head" rel="preload" as="image" href="/img/rise-tall.webp" type="image/webp" media="(max-width: 700px)" />
+
+  <section class="hero">
+    <div class="say">
+      <h1>Everything worth building starts small</h1>
+      <p>Strtly is an independent venture studio. It finds early ideas, builds them into working products and stays with the ones that last.</p>
+      <a class="button" href={CONTACT}>Get in touch</a>
+    </div>
+    <picture>
+      <source media="(max-width: 700px)" srcset="/img/rise-tall.webp" width="1080" height="1620" />
+      <img src="/img/rise-wide.webp" width="2400" height="1350" alt="" fetchpriority="high" />
+    </picture>
+  </section>
+
+  <section class="belief">
+    <p>On its first day, a good idea looks much like a bad one. The way to tell them apart is to build it, hand it to somebody and watch what they do next.</p>
+  </section>
+
+  <section class="steps" aria-labelledby="how">
+    <h2 id="how">How an idea becomes a product</h2>
+    <dl>
+      {steps.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="fields" aria-labelledby="what">
+    <h2 id="what">Where Strtly builds</h2>
+    <ul>
+      {fields.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="tool" aria-labelledby="open">
+    <div>
+      <h2 id="open">Free to use</h2>
+      <p>Some of what gets built is open to everyone. Markdown to PDF turns plain text into finished pages, and you decide where each page ends. It runs in your browser, so your text never leaves your device.</p>
+      <p class="go"><a class="button" href="/md2pdf/">Open Markdown to PDF</a> <a href="/tools/">See all tools</a></p>
+    </div>
+    <div class="sheets" aria-hidden="true">
+      <div class="sheet"><b>Annual review</b><i></i><i></i><i style="width:62%"></i><span><em style="height:34%"></em><em style="height:48%"></em><em style="height:66%"></em><em style="height:100%"></em></span><i></i><i style="width:78%"></i></div>
+      <div class="sheet"><b>Next steps</b><i></i><i style="width:84%"></i><i></i><i style="width:46%"></i><u></u><u></u><u></u></div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>Have something at an early stage?</h2>
+    <a class="button light" href={CONTACT}>Get in touch</a>
+  </section>
+</Site>
+
+<style>
+  .hero { position: relative; margin-top: -5.1rem; padding-top: 5.1rem; min-height: max(47rem, min(100svh, 72vw)); overflow: hidden; }
+  .say { position: relative; z-index: 1; padding: clamp(1.5rem, min(4.5vw, 6svh), 5rem) var(--side) 0; }
+  .say h1 { font-size: clamp(2.6rem, min(6vw, 10.4svh), 7rem); max-width: 11.5ch; letter-spacing: -0.04em; line-height: 0.98; }
+  .say p { font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.5; max-width: 31em; margin: clamp(1.1rem, 2vw, 1.9rem) 0 clamp(1.3rem, 2vw, 1.9rem); color: var(--soft); }
+  .hero picture { position: absolute; inset: auto 0 0; }
+  /* On a low and wide screen the picture gets flatter, so that it stays below the words. */
+  .hero img { width: 100%; height: min(53vw, 78svh); transform-origin: 50% 100%; animation: rise 1.7s var(--rise) both; }
+  @keyframes rise { from { transform: scaleY(0.3); } }
+
+  .belief { background: var(--oxblood); color: var(--blush); padding: clamp(4.5rem, 12vw, 11rem) var(--side); }
+  .belief p { font-size: clamp(1.6rem, 3.5vw, 3.4rem); font-weight: 440; font-stretch: 108%; letter-spacing: -0.022em; line-height: 1.2; max-width: 25em; }
+
+  .steps { padding: clamp(4.5rem, 10vw, 9rem) var(--side); }
+  .steps h2, .fields h2, .tool h2 { font-size: clamp(2rem, 4vw, 3.5rem); max-width: 14ch; }
+  /* Each step stands higher than the one before it. */
+  .steps dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 2rem); align-items: end; margin-top: clamp(2rem, 1vw, 2rem); }
+  .steps dl div { background: var(--paper); padding: clamp(1.25rem, 2vw, 2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  .steps dl div:nth-child(1) { min-height: 17rem; }
+  .steps dl div:nth-child(2) { min-height: 23rem; background: var(--blush); }
+  .steps dl div:nth-child(3) { min-height: 30rem; background: var(--crimson); color: #fff; margin-top: -7rem; }
+  .steps dt { font-weight: 600; font-stretch: 118%; font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -0.03em; line-height: 1; }
+
+  .steps dd { text-wrap: pretty; }
+
+  .fields { background: var(--paper); padding: clamp(4.5rem, 10vw, 9rem) var(--side); display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 6rem); }
+  .fields ul { list-style: none; }
+  .fields li { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0.5rem 2rem; align-items: baseline; padding: clamp(1.4rem, 2.6vw, 2.25rem) 0; border-top: 1px solid var(--line); }
+  .fields li:last-child { border-bottom: 1px solid var(--line); }
+  .fields h3 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); color: var(--crimson); }
+  .fields li p { max-width: 24em; }
+
+  .tool { padding: clamp(4.5rem, 10vw, 9rem) var(--side); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
+  .tool p { max-width: 33em; margin-top: 1.4rem; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+  .sheets { display: flex; justify-content: center; gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .sheet { flex: 0 1 15rem; aspect-ratio: 210 / 297; background: #fff; box-shadow: 0 1px 1px #2a081414, 0 18px 40px -18px #2a081455; padding: 9% 5%; padding: clamp(0.9rem, 1.9vw, 1.6rem); display: flex; flex-direction: column; gap: 0.55rem; }
+  .sheet:last-child { transform: translateY(-9%); }
+  .sheet b { font-size: clamp(0.85rem, 1.2vw, 1.05rem); font-stretch: 110%; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+  .sheet i { height: 0.32rem; background: #e9e2e6; border-radius: 1px; }
+  .sheet span { flex: 1; min-height: 0; display: flex; align-items: end; gap: 7%; margin: 0.6rem 0; }
+  .sheet em { flex: 1; background: var(--crimson); }
+  .sheet em:nth-child(1) { background: var(--blush); } .sheet em:nth-child(2) { background: #e58f92; } .sheet em:nth-child(3) { background: #d34e66; }
+  .sheet u { display: block; height: 1.35rem; border: 1px solid #e0d6db; margin-top: 0.15rem; }
+
+  .end { background: var(--crimson); color: #fff; padding: clamp(4rem, 9vw, 8rem) var(--side); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; }
+  .end h2 { font-size: clamp(2.2rem, 5vw, 4.6rem); max-width: 15ch; }
+  .light { background: #fff; color: var(--ink); }
+  .light:hover { background: var(--blush); }
+  .end :focus-visible, .belief :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 900px) {
+    .fields, .tool { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: max(100svh, 46rem); }
+    .hero img { height: auto; }
+    .say h1 { font-size: clamp(2.4rem, 12vw, 4.5rem); }
+    .say p { max-width: 24em; }
+    .steps dl { grid-template-columns: 1fr; gap: 0; }
+    /* On a phone the steps grow in width instead of height. */
+    .steps dl div:nth-child(n) { min-height: 0; margin: 0; gap: 1.1rem; padding: 1.75rem 1.5rem; }
+    .steps dl div:nth-child(1) { margin-right: 24%; }
+    .steps dl div:nth-child(2) { margin-right: 12%; }
+    .fields li { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero img { animation: none; } }
+</style>

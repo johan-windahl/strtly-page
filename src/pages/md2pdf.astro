@@ -1,0 +1,40 @@
+---
+import Site from '../layouts/Site.astro';
+---
+<Site title="Markdown to PDF with Page Breaks – Free Online Converter" description="Convert Markdown to PDF with full control over page breaks. Live preview, A4/Letter paper sizes, Mermaid diagram support, and print-ready output. No signup, no install – works in your browser.">
+  <iframe src="/tools/md2pdf/index.html" title="Markdown to PDF editor" allowfullscreen></iframe>
+  <article class="page">
+    <div class="text">
+      <h1>Markdown to PDF Converter with Page Break Control</h1>
+      <p>Md2Pdf is a free online tool that converts Markdown to PDF with precise page break control. Unlike other converters, you can insert manual page breaks exactly where you want them using a simple <code>---pagebreak---</code> marker. See a live, paginated preview before exporting to PDF.</p>
+
+      <h2>Why Use Md2Pdf?</h2>
+      <ul>
+        <li><strong>Manual page breaks</strong> – Insert <code>---pagebreak---</code> anywhere in your Markdown to control exactly where pages split.</li>
+        <li><strong>Live page preview</strong> – See your document rendered as real A4 or Letter pages as you type.</li>
+        <li><strong>Mermaid diagrams</strong> – Flowcharts, sequence diagrams, and more render directly in your PDF.</li>
+        <li><strong>Print-ready PDF export</strong> – One click to export a clean, properly paginated PDF.</li>
+        <li><strong>No signup, no install</strong> – Runs entirely in your browser. Your content never leaves your device.</li>
+      </ul>
+
+      <h2>How to Add Page Breaks in Markdown</h2>
+      <p>Most Markdown to PDF tools give you no control over pagination. Md2Pdf solves this by letting you type <code>---pagebreak---</code> on its own line. The converter splits your document at each marker, giving you full control over your printed output.</p>
+
+      <h2>Supported Features</h2>
+      <p>Full Markdown syntax including headings, bold, italic, code blocks, tables, blockquotes, lists, images, and links. Mermaid code blocks are rendered as diagrams. Choose between A4 and Letter paper sizes. Export to PDF via the browser print dialog.</p>
+
+      <h2>Common Use Cases</h2>
+      <ul>
+        <li>Creating print-ready documentation from Markdown</li>
+        <li>Generating reports with controlled page layout</li>
+        <li>Converting README files to professional PDFs</li>
+        <li>Producing Mermaid diagram documentation</li>
+        <li>Preparing Markdown lecture notes or handouts for printing</li>
+      </ul>
+    </div>
+  </article>
+</Site>
+<style>
+  iframe { display: block; width: calc(100% - 2 * var(--side)); height: calc(100svh - 8rem); min-height: 30rem; margin: 0 var(--side); border: 0; background: #fff; }
+  .text h1 { font-size: clamp(2rem, 4vw, 3rem); max-width: 18ch; }
+</style>

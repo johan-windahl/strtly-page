@@ -1,0 +1,10 @@
+---
+import Site from './Site.astro';
+const { frontmatter } = Astro.props;
+---
+<Site title={`${frontmatter.title}: Strtly`} description={frontmatter.description}>
+  <article class="page">
+    <h1>{frontmatter.title}</h1>
+    <div class="text"><slot /></div>
+  </article>
+</Site>

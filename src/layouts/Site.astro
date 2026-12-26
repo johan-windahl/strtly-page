@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/mona-sans/standard.css';
+import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2?url';
+import '../styles/site.css';
+import { CONTACT } from '../links';
+
+interface Props { title: string; description: string; robots?: string }
+const { title, description, robots } = Astro.props;
+const here = Astro.url.pathname;
+const url = new URL(here, Astro.site).href;
+const menu = [['Tools', '/tools/'], ['About', '/about/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    <meta name="theme-color" content="#efecef" />
+    <meta property="og:site_name" content="Strtly" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/img/share.jpg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-0PQLPJ8E2Q"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-0PQLPJ8E2Q');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a class="word" href="/">Strtly</a>
+      <nav aria-label="Main">
+        {menu.map(([name, to]) => <a href={to} aria-current={here === to ? 'page' : undefined}>{name}</a>)}
+        <a href={CONTACT}>Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <a class="word" href="/">Strtly</a>
+      <ul>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href={CONTACT}>Contact</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+      </ul>
+      <small>&copy; {new Date().getFullYear()} Strtly</small>
+    </footer>
+  </body>
+</html>
